@@ -1,0 +1,50 @@
+package api.test.com;
+import java.util.concurrent.TimeUnit;
+import org.openqa.selenium.By;
+import org.openqa.selenium.ie.InternetExplorerDriver;
+import java.util.List;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.ie.InternetExplorerDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class AssignLink {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		WebDriver driver;
+		
+	//	System.setProperty("webdriver.ie.driver","H:\\Selenium\\IEDriverServer.exe");
+	//	driver = new InternetExplorerDriver();
+		System.setProperty("webdriver.chrome.driver","H:\\Selenium\\chromedriver.exe");
+		driver=new ChromeDriver();
+		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+		String data = "National Service Desk";
+		driver.get("https://schweb.schwab.com/");
+		//driver.findElement(By.linkText("Click Here")).click();
+		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+       // driver.findElement(By.xpath("//select[@name='menu']")).click();
+		driver.findElement(By.xpath("//*[@id='cs_quickLinks']/form/select")).click();
+      
+        Select select = new Select(driver.findElement(By.xpath("//select[@name='menu']")));
+        select.selectByVisibleText("Self-Service NSD");
+        try{
+            Thread.sleep(2000L);
+            String strng = driver.findElement(By.linkText("menu")).getText();
+          
+           // String strng = driver.findElement(By.xpath("//*[@id='nsd_articleStory']/h1")).getText();
+            if(strng.equalsIgnoreCase(data)){
+				System.out.println("Message found");
+				driver.quit();
+			}else{    
+	            	System.out.println("Message not found");
+	            	driver.quit();
+			}   }
+	        catch(Exception e){	        	
+	        	driver.quit();
+	        }
+	        }
+	    }
+
+
